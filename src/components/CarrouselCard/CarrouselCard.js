@@ -2,14 +2,18 @@ import { Box, Center, Heading, Wrap } from "@chakra-ui/layout";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import AnimeCard from "../AnimeCard/AnimeCard";
+import { MockAnimeApi } from "../../services/MockAnimeApi";
+
+const api = new MockAnimeApi();
 
 function CarrouselCard() {
   const [topAnime, setTopAnime] = useState([[]]);
   async function getTopAnime() {
     try {
-      const res = await axios("https://gogoanime.consumet.org/popular");
+      // const res = await axios("https://gogoanime.consumet.org/popular");
+      const res = api.getPopular();
 
-      setTopAnime(res.data);
+      setTopAnime(res);
     } catch(error) {
       console.log("Something went wrong!");
     }

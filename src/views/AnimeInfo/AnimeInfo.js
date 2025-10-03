@@ -6,6 +6,9 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import AnimeInfoCard from "../../components/AnimeInfoCard/AnimeInfoCard";
 import AnimeEpisodes from "../../components/AnimeEpisodes/AnimesEpisodes";
+import { MockAnimeApi } from "../../services/MockAnimeApi";
+
+const api = new MockAnimeApi();
 
 function AnimeInfo() {
   const { animeId } = useParams();
@@ -13,11 +16,13 @@ function AnimeInfo() {
 
   async function getAnimeInfo() {
     try {
-      const res = await axios(
-        `https://gogoanime.consumet.org/anime-details/${animeId}`
-      );
+      // const res = await axios(
+      //   `https://gogoanime.consumet.org/anime-details/${animeId}`
+      // );
+
+      const res = api.getAnimeDetails("naruto-1")
       
-      setAnimeInfo(res.data);
+      setAnimeInfo(res);
     } catch (error) {
       console.log("Something went wrong!");
     }
