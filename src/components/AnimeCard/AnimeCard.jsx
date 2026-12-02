@@ -1,5 +1,12 @@
-import { Card, CardBody } from "@chakra-ui/card";
-import { Center, Heading, Image, Stack, StackDivider } from "@chakra-ui/react";
+import {
+  Card,
+  CardBody,
+  Center,
+  Heading,
+  Image,
+  Stack,
+  StackDivider,
+} from "@chakra-ui/react";
 import { Link } from "react-router-dom";
 
 function AnimeCard({ image, title, animeId }) {
@@ -12,7 +19,7 @@ function AnimeCard({ image, title, animeId }) {
               src={image}
               boxSize="200px"
               objectFit="contain"
-              alt="anime cover"
+              alt={title}
               borderRadius="10"
             />
             <Center>

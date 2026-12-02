@@ -1,29 +1,31 @@
-import { Box, Center, Heading, Wrap } from "@chakra-ui/react";
+import { Box, Center, Heading, Text, Wrap } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import AnimeCard from "../../components/AnimeCard/AnimeCard";
 import Footer from "../../components/Footer/Footer";
 import Header from "../../components/Header/Header";
 import Loader from "../../components/Loader/Loader";
-import { MockAnimeApi } from "../../services/MockAnimeApi";
-
-const api = new MockAnimeApi();
+import { animeApi } from "../../services/AnimeApi";
 
 function Search() {
   const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(true);
   const { animeTitle } = useParams();
 
-  async function getResults() {
-    try {
-      const res = api.searchAnime(animeTitle);
-      setResults(res);
-    } catch (error) {
-      console.log("Something went wrong!");
-    }
-  }
-
   useEffect(() => {
-    getResults();
+    let cancelled = false;
+    setLoading(true);
+    animeApi
+      .searchAnime(animeTitle)
+      .then((res) => !cancelled && setResults(res))
+      .catch((error) => {
+        console.error("Search failed:", error);
+        if (!cancelled) setResults([]);
+      })
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
   }, [animeTitle]);
 
   return (
@@ -36,9 +38,13 @@ function Search() {
         </Center>
 
         <Wrap justify="center" maxWidth={1400} margin="auto">
-          {results.length === 0 ? (
+          {loading ? (
             <Center>
               <Loader />
+            </Center>
+          ) : results.length === 0 ? (
+            <Center padding={10}>
+              <Text>No anime found.</Text>
             </Center>
           ) : (
             results.map((iten) => (
